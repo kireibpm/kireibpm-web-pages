@@ -9,7 +9,19 @@ Contains Bonita Portal web pages.
 * Java 11
 * UI Designer is used to build the pages. It must be installed in your local maven repository prior to building bonita-web-pages
   * look at the build.gradle file to know which UI Designer is required to build the pages
-  * install the UI Designer as described in the [UI Designer repository](https://github.com/bonitasoft/bonita-ui-designer)
+  * install the UI Designer as described in the [UI Designer repository](https://github.com/kireibpm/kireibpm-ui-designer)
+
+### Note on UI Designer versioning
+
+We currently keep the UI Designer runtime version at `1.19.0` (not `1.0.0`).
+Reason: the build relies on `com.bonitasoft.gradle.bonita-uid`, which enforces a minimum supported UI Designer version (>= `1.13.5`) and expects the runtime artifact under legacy coordinates `org.bonitasoft.web:ui-designer-backend-webapp:<version>`.
+Until we can replace/remove this plugin, we keep a compatible version and ship a legacy alias of the runtime artifact.
+
+### TODO (cleanup)
+
+- Understand the role of `com.bonitasoft.gradle.bonita-uid` and how to replace or remove it.
+- Remove the extra legacy coordinates `org.bonitasoft.web:ui-designer-backend-webapp` once the plugin is gone.
+- Reset UI Designer runtime versioning from `1.19.0` to `1.0.0` so KireiBPM web artifacts share a consistent version.
 
 ## Proxy/cache (recommended for OSS stability)
 
