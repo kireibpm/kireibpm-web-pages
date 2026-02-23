@@ -1,4 +1,4 @@
-group 'org.bonitasoft.web.page'
+group 'org.kireibpm.web.page'
 
 UIDPage {
     resources {
