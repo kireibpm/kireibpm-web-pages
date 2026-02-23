@@ -10,6 +10,25 @@ Contains Bonita Portal web pages.
 * UI Designer is used to build the pages. It must be installed in your local maven repository prior to building bonita-web-pages
   * look at the build.gradle file to know which UI Designer is required to build the pages
   * install the UI Designer as described in the [UI Designer repository](https://github.com/bonitasoft/bonita-ui-designer)
+
+## Proxy/cache (recommended for OSS stability)
+
+To reduce the risk of build failures when upstream registries are slow/unavailable (Gradle Plugin Portal / Maven Central), you can use a Nexus Repository OSS (or similar) as a proxy/cache.
+
+This project supports an optional Nexus base URL:
+
+- Env: `KIREIBPM_NEXUS_BASE_URL=https://repo.kireibpm.org`
+- Or Gradle property: `-Pkireibpm.nexusBaseUrl=https://repo.kireibpm.org`
+
+Conventional repository names used by the build:
+
+- `${base}/repository/gradle-plugins/` (a *proxy* to `https://plugins.gradle.org/m2/`)
+- `${base}/repository/maven-public/` (a *group* that should include at least a proxy to Maven Central)
+
+If you prefer setting the Maven group URL explicitly, use:
+
+- Env: `KIREIBPM_NEXUS_MAVEN_PUBLIC_URL=...`
+- Or Gradle property: `-Pkireibpm.nexusMavenPublicUrl=...`
   
 ## Gradle Tasks
 

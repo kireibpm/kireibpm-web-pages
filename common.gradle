@@ -17,6 +17,22 @@ allprojects {
         // https://docs.gradle.org/current/userguide/declaring_repositories.html#sec:case-for-maven-local
         mavenLocal()
 
+        def kireibpmNexusBaseUrl = System.getenv('KIREIBPM_NEXUS_BASE_URL') ?: (project.findProperty('kireibpm.nexusBaseUrl') as String)
+        def kireibpmNexusMavenPublicUrl = System.getenv('KIREIBPM_NEXUS_MAVEN_PUBLIC_URL') ?: (project.findProperty('kireibpm.nexusMavenPublicUrl') as String)
+
+        if (kireibpmNexusMavenPublicUrl == null && kireibpmNexusBaseUrl != null) {
+            kireibpmNexusBaseUrl = kireibpmNexusBaseUrl.replaceAll('/+$', '')
+            kireibpmNexusMavenPublicUrl = "${kireibpmNexusBaseUrl}/repository/maven-public/"
+        }
+
+        if (kireibpmNexusMavenPublicUrl != null) {
+            maven {
+                name = 'kireibpm-nexus-maven-public'
+                url = kireibpmNexusMavenPublicUrl
+            }
+        }
+
+        // Fallback for contributors without Nexus
         mavenCentral()
         if (project.hasProperty("extraRepositories")) {
             def extraRepositories = project.getProperties().get("extraRepositories")
