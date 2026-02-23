@@ -34,6 +34,19 @@ var karma = require('karma').server;
 var gettext = require('gulp-angular-gettext');
 
 /**
+ * Sync shared sources from kireibpm-portal-js
+ */
+var portalJsRoot = path.join(__dirname, '..', '..', '..', 'kireibpm-portal-js');
+var portalStringTemplater = path.join(portalJsRoot, 'main', 'common', 'filters', 'stringTemplater.js');
+var portalI18n = path.join(portalJsRoot, 'main', 'common', 'services', 'i18n.js');
+var portalResources = path.join(portalJsRoot, 'main', 'common', 'services', 'resources.js');
+
+gulp.task('sync-portal-js', function () {
+  return gulp.src([portalStringTemplater, portalResources, portalI18n])
+    .pipe(gulp.dest('src/js/vendor'));
+});
+
+/**
  * Configuration
  */
 var pageContent = fs.readFileSync('resources/page.properties', 'utf8');
@@ -86,12 +99,12 @@ gulp.task('clean', function () {
 });
 
 /* usemin task */
-gulp.task('usemin', function () {
+gulp.task('usemin', gulp.series(['sync-portal-js'], function () {
   return gulp.src('src/index.html')
     .pipe(plumber())
     .pipe(usemin(useminOpt))
     .pipe(gulp.dest('build/dist'));
-});
+}));
 
 /** temp task to rename resource path after building dist */
 var replace = require('gulp-replace');
@@ -132,11 +145,11 @@ gulp.task('jshint', function () {
 /**
  * Server task
  */
-gulp.task('server', function () {
+gulp.task('server', gulp.series(['sync-portal-js'], function () {
   serve({
     livereload: true
   });
-});
+}));
 
 /**
  * Watch task
@@ -173,11 +186,11 @@ gulp.task('open',  gulp.series(['server'], function () {
  * tdd testing
  * Watch for file changes and re-run tests on each change
  */
-gulp.task('tdd', function (done) {
+gulp.task('tdd', gulp.series(['sync-portal-js'], function (done) {
   karma.start({
     configFile: __dirname + '/karma.conf.js'
   }, done);
-});
+}));
 
 gulp.task('zip',  gulp.series(['assets', 'fonts', 'repath', 'templates'], function () {
   return gulp.src('build/dist/**/*')
@@ -186,7 +199,7 @@ gulp.task('zip',  gulp.series(['assets', 'fonts', 'repath', 'templates'], functi
 }));
 
 gulp.task('default', function (done) {
-  runSequence(['jshint', 'clean'], 'zip', done);
+  runSequence('sync-portal-js', ['jshint', 'clean'], 'zip', done);
 });
 gulp.task('dev',  gulp.series('server', 'watch', 'open', 'tdd'));
 

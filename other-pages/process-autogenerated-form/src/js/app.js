@@ -26,10 +26,10 @@
     'ui.bootstrap',
     'ngResource',
     'gettext',
-    'org.bonita.common.resources',
+    'org.kireibpm.common.resources',
     'ngUpload',
-    'org.bonitasoft.services.i18n',
-    'org.bonitasoft.common.filters.stringTemplater'
+    'org.kireibpm.services.i18n',
+    'org.kireibpm.common.filters.stringTemplater'
   ]);
 
   app
