@@ -52,6 +52,7 @@ module.exports = function(config) {
 
     // web server port
     port: 9876,
+    hostname: '127.0.0.1',
 
 
     // enable / disable colors in the output (reporters and logs)

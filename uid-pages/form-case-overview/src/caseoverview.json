@@ -1446,6 +1446,39 @@
     }
   ],
   "inactiveAssets" : [ ],
-  "webResources" : [ ],
+  "webResources" : [
+    {
+      "method" : "get",
+      "value" : "bpm/archivedHumanTask"
+    },
+    {
+      "method" : "get",
+      "value" : "bpm/caseDocument"
+    },
+    {
+      "method" : "get",
+      "value" : "bpm/archivedCaseDocument"
+    },
+    {
+      "method" : "get",
+      "value" : "bpm/flowNode"
+    },
+    {
+      "method" : "get",
+      "value" : "bpm/archivedFlowNode"
+    },
+    {
+      "method" : "get",
+      "value" : "bpm/case/*/context"
+    },
+    {
+      "method" : "get",
+      "value" : "bpm/archivedCase/*/context"
+    },
+    {
+      "method" : "get",
+      "value" : "bpm/task"
+    }
+  ],
   "hasValidationError" : false
 }

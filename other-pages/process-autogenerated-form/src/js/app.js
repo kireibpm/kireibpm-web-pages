@@ -26,7 +26,7 @@
     'ui.bootstrap',
     'ngResource',
     'gettext',
-    'org.kireibpm.common.resources',
+    'org.kireibpm.services.resources',
     'ngUpload',
     'org.kireibpm.services.i18n',
     'org.kireibpm.common.filters.stringTemplater'

@@ -51,6 +51,7 @@
     "dev": "gulp dev",
     "build": "gulp default",
     "build:only": "gulp default",
+    "pretest": "gulp sync-portal-js",
     "test": "karma start --single-run",
     "lint:fix": "prettier --single-quote --write \"{src,public}/**/*.{js,jsx,json,css}\"",
     "lint:check": "eslint src/**/*.js"
